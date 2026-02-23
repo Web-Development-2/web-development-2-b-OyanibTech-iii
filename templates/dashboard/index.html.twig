@@ -3,11 +3,8 @@
 {% block title %}Hello DashboardController!{% endblock %}
 
 {% block body %}
-{{if isGranted('ROLE_ADMIN')}}
-    <h1>Welcome to the admin dashboard, {{ app.user.username }}!</h1>
-    <p>This is a protected area accessible only to users with the ROLE_ADMIN role.</p>
-{{else}}
-    <h1>Access Denied</h1>
-    <p>You do not have permission to access this page.</p>
-{{endif}}
+
+<a href="{{ path('app_logout') }}">Logout</a>
+<a href="{{ path('app_event_index') }}">Event</a>
+<a href="{{ path('app_venue_index') }}">Venue</a>
 {% endblock %}

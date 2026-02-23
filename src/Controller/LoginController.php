@@ -12,11 +12,16 @@ class LoginController extends AbstractController
     #[Route(path: '/login', name: 'app_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
-        // if ($this->getUser()) {
-        //     return $this->redirectToRoute('target_path');
-        // }
-
-        // get the login error if there is one
+      if ($this->getUser()) {
+            $user = $this->getUser();
+            $roles = array_map('strtoupper', $user->getRoles());
+            
+            if (in_array('ROLE_ADMIN', $roles, true)) {
+                return $this->redirectToRoute('app_dashboard');
+            }
+            
+            return $this->redirectToRoute('app_dashboard');
+        }
         $error = $authenticationUtils->getLastAuthenticationError();
         // last username entered by the user
         $lastUsername = $authenticationUtils->getLastUsername();

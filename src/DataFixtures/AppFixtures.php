@@ -2,7 +2,9 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Event;
 use App\Entity\User;
+use App\Entity\Venue;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -54,6 +56,76 @@ class AppFixtures extends Fixture
             $user->setPassword($hashed);
 
             $manager->persist($user);
+        }
+
+        $venues = [
+            [
+                'name' => 'testing',
+                'address' => 'test',
+                'capacity' => 500,
+            ],
+            [
+                'name' => 'qwerg',
+                'address' => 'dasdahsda',
+                'capacity' => 200,
+            ],
+            [
+                'name' => 'testing',
+                'address' => 'balay',
+                'capacity' => 300,
+            ],
+        ];
+
+        foreach ($venues as $data) {
+            $venue = new Venue();
+            $venue->setName($data['name']);
+            $venue->setAddress($data['address']);
+            $venue->setCapacity($data['capacity']);
+
+            $manager->persist($venue);
+        }
+
+        $events = [
+            [
+                'title' => 'test data',
+                'description' => 'test',
+                'startDate' => new \DateTime('2026-03-15'),
+                'endDate' => new \DateTime('2026-03-17'),
+                'price' => 150,
+                'maxAttendees' => '500',
+                'status' => 'active',
+            ],
+            [
+                'title' => 'qwerert',
+                'description' => 'testin',
+                'startDate' => new \DateTime('2026-07-20'),
+                'endDate' => new \DateTime('2026-07-22'),
+                'price' => 100,
+                'maxAttendees' => '1000',
+                'status' => 'active',
+            ],
+            [
+                'title' => 'Basta booked',
+                'description' => 'wala ra',
+                'startDate' => new \DateTime('2026-05-10'),
+                'endDate' => new \DateTime('2026-05-10'),
+                'price' => 75,
+                'maxAttendees' => '100',
+                'status' => 'upcoming',
+            ],
+        ];
+
+        foreach ($events as $data) {
+            $event = new Event();
+            $event->setTitle($data['title']);
+            $event->setDescription($data['description']);
+            $event->setStartDate($data['startDate']);
+            $event->setEndDate($data['endDate']);
+            $event->setPrice($data['price']);
+            $event->setMaxAttendees($data['maxAttendees']);
+            $event->setStatus($data['status']);
+
+            $manager->persist($event);
         }
 
         $manager->flush();

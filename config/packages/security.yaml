@@ -19,6 +19,12 @@ security:
         main:
             lazy: true
             provider: app_user_provider
+            entry_point: App\Security\LoginAuthenticator
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                
             custom_authenticator: App\Security\LoginAuthenticator
             logout:
                 path: app_logout
@@ -41,7 +47,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/dashboard, roles: IS_AUTHENICATED_FULLY }
+        - { path: ^/dashboard, roles: PUBLIC_ACCESS }
         - { path: ^/api/login, roles: PUBLIC_ACCESS }
 
 when@test:
